@@ -1,5 +1,5 @@
 import { defineConfig } from "vite"
-import { viteInlineGLSL } from "./scripts/inline_glsl.plugin"
+import { viteInlineGLSL } from "./scripts/inline_glsl.plugin.ts"
 
 export default defineConfig({
     server: {

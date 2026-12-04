@@ -18,10 +18,10 @@ export function viteInlineGLSL(): Plugin
                     ["fragment", "x-shader/x-fragment"],
                 ])
                 {
-                    let shader = await readFile(
+                    let shader = (await readFile(
                         join(src, `${name}.glsl`),
                         "utf8"
-                    );
+                    ));
 
                     shader = ("\n" + shader)
                         .replace(/\r?\n|\r/g, "\n\t\t");
