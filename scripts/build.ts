@@ -15,6 +15,7 @@ const source_paths = [
     "src/shader__beginner/spinning_box",
     "src/ramiel_a_joke_to_me",
     "src/mushrooms",
+    "src/shading_and_shining",
 ]
 
 const output_dir = resolve("output");
