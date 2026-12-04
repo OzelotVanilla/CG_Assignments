@@ -4,6 +4,7 @@
 in vec4 a_position ;
 // in vec4 a_normal ;
 in vec3 a_normal ; // Should be `vec3` since `w` is not `1.0`.
+in vec2 a_texcoord ; // Should be `vec3` since `w` is not `1.0`.
 
 out vec3 position ;
 out vec3 normal ;
@@ -32,25 +33,25 @@ void main()
     float s = sin(theta) ;
     mat4 Rx = mat4(
         1.0, 0.0, 0.0, 0.0,
-        0.0,  c,   s,  0.0,
-        0.0, -s,   c,  0.0,
+        0.0,   c,   s, 0.0,
+        0.0,  -s,   c, 0.0,
         0.0, 0.0, 0.0, 1.0
     ) ;
     float phi = u_time / 4.0 ;
     c = cos(phi) ;
     s = sin(phi) ;
     mat4 Ry = mat4(
-        c,  0.0, -s,  0.0,
+          c, 0.0,  -s, 0.0,
         0.0, 1.0, 0.0, 0.0,
-        s,  0.0,  c,  0.0,
+          s, 0.0,   c, 0.0,
         0.0, 0.0, 0.0, 1.0
     ) ;
         float psi = M_PI / 16.0 ;
     c = cos(psi) ;
     s = sin(psi) ;
         mat4 Rz = mat4(
-        c,   s,  0.0, 0.0,
-        -s,   c,  0.0, 0.0,
+          c,   s, 0.0, 0.0,
+         -s,   c, 0.0, 0.0,
         0.0, 0.0, 1.0, 0.0,
         0.0, 0.0, 0.0, 1.0
         ) ;
@@ -70,5 +71,7 @@ void main()
     /* Output of texture coordinates and normal. */
     position = gl_Position.xyz ;
     normal   = normalize(transformed_normal) ;
-    texcoord = a_position.xy * 0.5 + 0.5 ;
+    // texcoord = a_position.xy * 0.5 + 0.5 ; // `0..=1` but not `-1..=1` ...
+    // Fine I will also use `0..=1` here.
+    texcoord = a_texcoord ;
 }

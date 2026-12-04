@@ -132,9 +132,24 @@ function setupShader(gl: WebGL2RenderingContext, program: WebGLProgram)
     ]
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW)
 
+    const texture_coord_buffer = gl.createBuffer()
+    gl.bindBuffer(gl.ARRAY_BUFFER, texture_coord_buffer)
+    gl.bufferData(
+        gl.ARRAY_BUFFER,
+        new Float32Array(Array.from({ length: 6 }, () => ([
+            // Because this is UV, so `0..=1` is used, not `-1..=1`.
+            0, 0,
+            1, 0,
+            1, 1,
+            0, 1,
+        ])).flat()),
+        gl.STATIC_DRAW
+    )
+
     // Get the vertex attribute
     const vertex_shader_attr_pos__a_position = gl.getAttribLocation(program, "a_position")
     const vertex_shader_attr_pos__a_normal = gl.getAttribLocation(program, "a_normal")
+    const vertex_shader_attr_pos__a_texcoord = gl.getAttribLocation(program, "a_texcoord")
 
     // Remember to add and use u_time uniform in your shaders
     var u_time_loc = gl.getUniformLocation(program, "u_time")
@@ -165,6 +180,11 @@ function setupShader(gl: WebGL2RenderingContext, program: WebGLProgram)
 
         // Indices
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer)
+
+        // Texture coord
+        gl.bindBuffer(gl.ARRAY_BUFFER, texture_coord_buffer)
+        gl.enableVertexAttribArray(vertex_shader_attr_pos__a_texcoord)
+        gl.vertexAttribPointer(vertex_shader_attr_pos__a_texcoord, 2, gl.FLOAT, false, 0, 0)
 
         // Draw
         gl.drawElements(gl.TRIANGLES, 36, gl.UNSIGNED_SHORT, 0)

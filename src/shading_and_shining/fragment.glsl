@@ -103,6 +103,13 @@ float snoise(vec2 v)
 vec4 getMaterial(vec3 position, vec2 texcoord, vec3 normal)
 {
     vec4 material_colour = surface_colour ;
+    // This for the spot on the cube. Adopt from the mushroom one.
+    float spot_darkness = 0.8 ; // Bigger, darker the spot.
+    
+    material_colour = mix(
+        material_colour, spot_colour,
+        smoothstep(0.4, 0.8, snoise(texcoord.xy * 5.0 + 12.0)) * spot_darkness
+    ) ;
 
     return material_colour ;
 }
